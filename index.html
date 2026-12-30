@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游棹堤 · 个人作品集</title>
+<meta name="description" content="游棹堤的个人作品集 —— 新媒体运营 · 内容策划 · 品牌传播。">
+<style>
+  :root{
+    --bg:#0a0a0c;
+    --bg-soft:#111114;
+    --panel:#141418;
+    --ink:#efece2;
+    --muted:#98968d;
+    --line:#26262c;
+    --accent:#c9e37a;
+    --accent-deep:#8fb25a;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+    --pad:clamp(20px,5vw,72px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6}
+  ::selection{background:var(--accent);color:#12140a}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+
+  /* ---------- 粒子背景 ---------- */
+  #bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .vignette{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 0%,transparent 55%,rgba(0,0,0,.55) 100%)}
+
+  /* ---------- 光标 ---------- */
+  .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;z-index:999;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);mix-blend-mode:screen}
+  .cursor-dot{width:6px;height:6px;background:var(--accent)}
+  .cursor-ring{width:34px;height:34px;border:1px solid rgba(201,227,122,.55);transition:width .25s,height .25s,border-color .25s,background .25s}
+  .cursor-ring.is-active{width:58px;height:58px;border-color:rgba(201,227,122,.9);background:rgba(201,227,122,.08)}
+  @media(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+
+  /* ---------- 导航 ---------- */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+    padding:18px var(--pad);transition:background .4s,backdrop-filter .4s}
+  .nav.scrolled{background:rgba(10,10,12,.7);backdrop-filter:blur(14px)}
+  .brand{font-family:var(--serif);font-style:italic;font-size:22px;letter-spacing:-.02em}
+  .brand b{color:var(--accent);font-weight:400}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+  .nav-links a{position:relative;padding:2px 0}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--accent);transition:width .3s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a:hover::after{width:100%}
+
+  /* ---------- 通用 ---------- */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+  section{position:relative;z-index:1;scroll-margin-top:80px}
+
+  /* ---------- Hero ---------- */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 64px;overflow:hidden}
+  .hero-tag{font-size:13px;letter-spacing:.28em;color:var(--accent);text-transform:uppercase;margin-bottom:30px}
+  .hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(20px,4vw,60px);align-items:center}
+  .latin{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.4vw,34px);color:var(--muted);letter-spacing:-.02em}
+  h1.name{font-size:clamp(72px,14vw,200px);line-height:.92;letter-spacing:-.06em;margin:16px 0 24px;font-weight:800}
+  .role{font-size:clamp(16px,1.6vw,22px);letter-spacing:.04em;margin:0 0 16px}
+  .lede{font-size:clamp(15px,1.25vw,19px);color:var(--muted);line-height:1.9;max-width:520px;margin:0 0 26px}
+  .lede em{color:var(--accent);font-style:normal}
+  .contact-line{display:flex;flex-wrap:wrap;gap:10px 26px;margin:0 0 34px;font-size:15px;color:#cfcdc4}
+  .contact-line a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .25s,border-color .25s}
+  .contact-line a:hover{color:var(--accent);border-color:var(--accent)}
+  .contact-line .k{color:var(--muted);font-size:13px}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:999px;font-size:15px;
+    background:var(--accent);color:#14160a;font-weight:600;transition:transform .25s,background .25s,box-shadow .25s}
+  .btn:hover{background:#d9f092;box-shadow:0 8px 30px rgba(201,227,122,.25)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.ghost:hover{background:rgba(255,255,255,.04);box-shadow:none}
+  .hero-visual{position:relative;height:clamp(320px,44vh,500px)}
+  .float{position:absolute;will-change:transform;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .float img{width:100%;height:100%;object-fit:cover;border-radius:14px;border:1px solid #ffffff14}
+  .f1{width:46%;aspect-ratio:3/4;left:2%;top:6%;transform:rotate(-6deg);z-index:3}
+  .f2{width:52%;aspect-ratio:4/3;right:0;top:0;transform:rotate(5deg);z-index:2}
+  .f3{width:40%;aspect-ratio:3/4;left:26%;bottom:-8%;transform:rotate(3deg);z-index:4}
+  .hero-scroll{position:absolute;left:var(--pad);bottom:26px;font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+  .hero-scroll span{display:inline-block;animation:bob 2s ease-in-out infinite;color:var(--accent)}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+  /* ---------- 章节标题 ---------- */
+  .sec-head{padding:100px 0 42px}
+  .sec-head .latin{font-size:clamp(18px,2vw,26px)}
+  .sec-head h2{font-size:clamp(36px,6vw,78px);letter-spacing:-.05em;margin:8px 0 0;font-weight:800}
+  .sec-head p{color:var(--muted);max-width:600px;margin:14px 0 0;font-size:15px}
+
+  /* ---------- 作品 ---------- */
+  .works-masonry{columns:3;column-gap:16px}
+  .work-card{position:relative;display:block;width:100%;margin:0 0 16px;padding:0;border:0;border-radius:14px;
+    overflow:hidden;background:var(--panel);cursor:pointer;text-align:left;break-inside:avoid;
+    border:1px solid #ffffff0d;color:inherit}
+  .work-card .frame{position:relative;overflow:hidden;border-radius:14px}
+  .work-card img{width:100%;height:auto;object-fit:cover;transform:scale(1.02);transition:transform .7s cubic-bezier(.2,.7,.2,1);will-change:transform}
+  .work-card:hover img{transform:translate3d(var(--mx,0),var(--my,0),0) scale(1.07)}
+  .work-card .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,9,.88) 0%,transparent 52%);opacity:.5;transition:opacity .4s}
+  .work-card:hover .shade{opacity:.9}
+  .work-card .meta{position:absolute;left:0;right:0;bottom:0;padding:22px;transform:translateY(6px);transition:transform .4s}
+  .work-card:hover .meta{transform:translateY(0)}
+  .work-card .tag{display:inline-block;font-size:11.5px;letter-spacing:.06em;color:#14160a;background:var(--accent);padding:4px 10px;border-radius:999px;font-weight:600}
+  .work-card h3{font-size:clamp(22px,2.6vw,30px);margin:10px 0 2px;letter-spacing:-.02em}
+  .work-card .view{margin-top:8px;font-size:13px;color:var(--accent);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+  .work-card:hover .view{opacity:1;transform:translateY(0)}
+
+  /* ---------- 关于 ---------- */
+  .about-intro{font-size:clamp(20px,2.6vw,34px);line-height:1.5;letter-spacing:-.02em;max-width:780px;margin:0 0 60px}
+  .about-intro em{color:var(--accent);font-style:normal}
+  .exp{border-top:1px solid var(--line)}
+  .exp-item{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:clamp(16px,4vw,50px);padding:30px 0;border-bottom:1px solid var(--line)}
+  .exp-item h3{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
+  .exp-item .role{color:var(--accent);font-size:13.5px;font-weight:600}
+  .exp-item .date{color:var(--muted);font-size:13px;display:block;margin-top:6px}
+  .exp-item p{margin:0;color:#cfcdc4;line-height:1.85;font-size:15px}
+  .edu-row{border-bottom:1px solid var(--line);padding:26px 0;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}
+  .edu-row h3{font-size:19px;margin:0}
+  .edu-row span{color:var(--muted);font-size:14.5px}
+  .edu-row .tag{color:var(--accent);font-size:13.5px}
+  .skills{margin-top:40px}
+  .skills h4{font-size:15px;color:var(--accent);margin:0 0 14px;font-weight:600}
+  .pill{display:inline-block;padding:8px 16px;margin:0 8px 10px 0;border:1px solid var(--line);border-radius:999px;
+    font-size:13.5px;color:#cfcdc4;background:var(--bg-soft);transition:border-color .25s,color .25s}
+  .pill:hover{border-color:var(--accent);color:var(--ink)}
+
+  /* ---------- 弹窗 ---------- */
+  dialog.modal{width:min(900px,92vw);max-height:90svh;border:0;border-radius:20px;padding:0;background:var(--panel);color:var(--ink);overflow:hidden}
+  dialog.modal::backdrop{background:rgba(6,6,7,.72);backdrop-filter:blur(6px)}
+  .modal-inner{overflow-y:auto;max-height:90svh;padding:clamp(20px,4vw,40px)}
+  .modal-close{position:sticky;top:0;float:right;margin:-6px -6px 0 0;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px;z-index:2}
+  .modal-close:hover{background:var(--accent);color:#14160a}
+  .modal .tag{display:inline-block;font-size:12px;letter-spacing:.06em;color:#14160a;background:var(--accent);padding:4px 12px;border-radius:999px;font-weight:600}
+  .modal h2{font-size:clamp(26px,4.6vw,46px);letter-spacing:-.04em;margin:12px 0 10px}
+  .modal .intro{color:var(--muted);font-size:15.5px;line-height:1.8;margin:0 0 22px}
+  .modal .gallery{display:grid;grid-template-columns:1fr;gap:14px}
+  .modal .gallery figure{margin:0}
+  .modal .gallery img{width:100%;max-height:74vh;object-fit:contain;background:#0d0d10;border-radius:12px;border:1px solid #ffffff10}
+  .modal .gallery figcaption{font-size:13px;color:var(--muted);padding:8px 2px 0}
+  .modal .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+  .modal .links a{font-size:14px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);transition:all .25s}
+  .modal .links a:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ---------- 页脚 ---------- */
+  footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:100px;padding:60px 0 44px}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
+  footer .big{font-family:var(--serif);font-style:italic;font-size:clamp(26px,4.6vw,50px);letter-spacing:-.03em;margin:0}
+  footer .big em{color:var(--accent);font-style:normal}
+  .foot-contact{display:flex;flex-direction:column;gap:10px;align-items:flex-end;font-size:15px}
+  .foot-contact a{color:#cfcdc4;transition:color .25s}
+  .foot-contact a:hover{color:var(--accent)}
+  .copyright{color:#5b5a55;font-size:13px;margin-top:50px}
+
+  /* ---------- 入场动画 ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- 响应式 ---------- */
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-visual{order:-1;height:260px}
+    .works-masonry{columns:2}
+    .exp-item{grid-template-columns:1fr;gap:14px}
+    .foot-grid{grid-template-columns:1fr;gap:26px}
+    .foot-contact{align-items:flex-start}
+  }
+  @media(max-width:560px){
+    .works-masonry{columns:1}
+    h1.name{font-size:17vw}
+    .nav-links{gap:18px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .float,.cursor-dot,.cursor-ring{display:none}
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body id="top">
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top">游棹堤<b>.</b></a>
+  <nav class="nav-links" aria-label="主导航">
+    <a href="#works">项目</a>
+    <a href="#about">关于</a>
+    <a href="#contact">联系</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 首屏 -->
+  <section class="hero" aria-label="首屏">
+    <div class="wrap">
+      <div class="hero-tag">个人作品集 · Portfolio</div>
+      <div class="hero-grid">
+        <div class="hero-text">
+          <div class="latin">You Zhaodi</div>
+          <h1 class="name">游棹堤</h1>
+          <p class="role">新媒体运营 · 内容策划 · 品牌传播</p>
+          <p class="lede">从用户的一个问题出发，做值得收藏的内容。<br>用<em>克制的视觉</em>讲清品牌，用数据打磨下一次选题。</p>
+          <p class="contact-line">
+            <a href="tel:19229858759"><span class="k">电话</span> 19229858759</a>
+            <a href="mailto:3021025504@qq.com"><span class="k">邮箱</span> 3021025504@qq.com</a>
+          </p>
+          <div class="hero-cta">
+            <a class="btn" href="#works">浏览作品 <span aria-hidden="true">→</span></a>
+            <a class="btn ghost" href="#about">关于我</a>
+          </div>
+        </div>
+        <div class="hero-visual" data-parallax aria-hidden="true">
+          <div class="float f1" data-depth="24" data-rot="-6"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Aer6be8qBoCss6xHV9UcdO0Jnof" alt=""></div>
+          <div class="float f2" data-depth="12" data-rot="5"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JPIhbNvY1otMtBx9IiTcTqCKnne" alt=""></div>
+          <div class="float f3" data-depth="32" data-rot="3"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QPitbx8FFoaeRrxhhn5c2OKznLr" alt=""></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">向下滚动 <span aria-hidden="true">↓</span></div>
+  </section>
+
+  <!-- 作品 -->
+  <section id="works">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="latin">Selected works</div>
+        <h2>精选作品</h2>
+        <p>点击任意项目查看完整图片与原文链接。</p>
+      </div>
+      <div class="works-masonry" id="worksGrid"></div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="latin">About</div>
+        <h2>关于我</h2>
+      </div>
+
+      <p class="about-intro reveal">从客户咨询与读者留言里找选题，用画面讲清卖点，再让复盘决定下一篇写什么——<em>内容、视觉与数据</em>一起打磨。</p>
+
+      <div class="exp">
+        <article class="exp-item reveal">
+          <div>
+            <h3>上海友仓信息技术有限公司</h3>
+            <div class="role">运营专员</div>
+            <span class="date">2026.04 — 2026.12</span>
+          </div>
+          <p>面向制造、新能源、半导体等 ToB 客户运营新媒体矩阵，独立完成业务分站 0-1 搭建，用官网内容承接搜索流量、获取销售线索。</p>
+        </article>
+        <article class="exp-item reveal">
+          <div>
+            <h3>南京欧米奇西点西餐学校</h3>
+            <div class="role">新媒体运营实习生</div>
+            <span class="date">2025.10 — 2026.03</span>
+          </div>
+          <p>运营小红书、抖音、微信公众号三个平台，通过内容种草、私信咨询和直播体验活动获取招生线索。</p>
+        </article>
+
+        <div class="edu-row reveal">
+          <h3>南京理工大学-紫金学院</h3>
+          <span>计算机科学与技术 · 本科 · 2022.09 — 2026.06</span>
+          <span class="tag">GPA 3.5 · 优秀毕业生 · NCDA 省二等奖</span>
+        </div>
+      </div>
+
+      <div class="skills reveal">
+        <h4>内容制作</h4>
+        <div><span class="pill">剪映</span><span class="pill">PS</span><span class="pill">秀米</span><span class="pill">Canva</span><span class="pill">公众号 / 视频号</span><span class="pill">小红书 / 抖音</span></div>
+        <h4>数据分析</h4>
+        <div><span class="pill">Excel</span><span class="pill">Word / PPT</span><span class="pill">SQL</span><span class="pill">Similarweb</span><span class="pill">Semrush</span></div>
+        <h4>AI 工具</h4>
+        <div><span class="pill">即梦 AI</span><span class="pill">ChatGPT</span><span class="pill">Claude Code</span><span class="pill">WorkBuddy</span></div>
+        <h4>语言证书</h4>
+        <div><span class="pill">普通话二级甲等</span><span class="pill">英语 CET-6</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="big">Let's make something <em>worth keeping</em>.</p>
+        <p style="color:var(--muted);margin:14px 0 0">游棹堤 · 新媒体运营 / 内容策划 / 品牌传播</p>
+      </div>
+      <div class="foot-contact">
+        <a href="tel:19229858759">19229858759</a>
+        <a href="mailto:3021025504@qq.com">3021025504@qq.com</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+    </div>
+    <p class="copyright">© 2026 游棹堤 · 个人作品集</p>
+  </div>
+</footer>
+
+<!-- 项目弹窗 -->
+<dialog class="modal" id="modal">
+  <div class="modal-inner">
+    <button class="modal-close" aria-label="关闭" id="modalClose">✕</button>
+    <span class="tag" id="mTag"></span>
+    <h2 id="mTitle"></h2>
+    <p class="intro" id="mIntro"></p>
+    <div class="gallery" id="mGallery"></div>
+    <div class="links" id="mLinks"></div>
+  </div>
+</dialog>
+
+<script>
+/* ================= 作品数据 ================= */
+const PROJECTS = [
+  {
+    title:'友仓科技官网', tag:'官网 · 公众号',
+    cover:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O4TgbL3kPoBDtLxcNz1cwkefn7c',
+    intro:'业务分站 0-1 搭建与搜索获客，官网 + 公众号内容承接线索。',
+    gallery:[
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O4TgbL3kPoBDtLxcNz1cwkefn7c', cap:'友仓科技官网首页'},
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WebKbgSfwo7Ef2xElLJcZ4wCnld', cap:'业务分站页面'},
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X5XwbPxwDoMtF9xePYJcS0tDnRg', cap:'行业案例与选型材料'}
+    ],
+    links:[
+      {label:'访问友仓科技官网', href:'http://gd.youchain56.com'},
+      {label:'公众号图文（一）', href:'https://mp.weixin.qq.com/s/GUMDS3jvLONQGFOqn7jgbQ'},
+      {label:'公众号图文（二）', href:'https://mp.weixin.qq.com/s/gsfgqeBxQeldDlG4bMaQgQ'},
+      {label:'公众号图文（三）', href:'https://mp.weixin.qq.com/s/Z3f_Cv5w3jP5G-izF_Bzvg'}
+    ]
+  },
+  {
+    title:'南京欧米奇西点西餐学校', tag:'小红书 · 公众号',
+    cover:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ONGzb881Eo2um5xSalecdNTdngd',
+    intro:'运营小红书、抖音、公众号三平台，通过内容种草与直播体验活动获取招生线索。',
+    gallery:[
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ONGzb881Eo2um5xSalecdNTdngd', cap:'公众号内容 · 一'},
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/En6ubR5lHoWFfPxAML2cilE5nmc', cap:'公众号内容 · 二'}
+    ],
+    links:[
+      {label:'小红书笔记', href:'https://xhslink.cn/o/4veGRyK67I9'},
+      {label:'抖音视频', href:'https://v.douyin.com/X88nLgYJPPM/'},
+      {label:'公众号图文（一）', href:'https://mp.weixin.qq.com/s/1B38ePJRx4HwpgrrxG0ukw'},
+      {label:'公众号图文（二）', href:'https://mp.weixin.qq.com/s/AGK4wvbQGzUNxslBCR0b7Q'}
+    ]
+  },
+  {
+    title:'数字生命卡兹克', tag:'科技公众号',
+    cover:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NhQdb6X1yoUvqOx0Do9c5S7LnJf',
+    intro:'面向 50w+ 读者的 AI 测评、论文解读与工具教程。',
+    gallery:[
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NhQdb6X1yoUvqOx0Do9c5S7LnJf', cap:'公众号内容'},
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JKrUbBzypoYxzdxxNVAcmiuwnQQ', cap:'内容配图'},
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AI5db0bWEoUmgNxlllIcn00en7f', cap:'选题线索 · NotebookLM'},
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Nli6b2SNWoFGiJxuDAVcq7KCneG', cap:'使用场景 · 幻灯片'}
+    ],
+    links:[
+      {label:'公众号图文（一）', href:'https://mp.weixin.qq.com/s/pJY3-XOk7SFQJoe9aApUJQ'},
+      {label:'公众号图文（二）', href:'https://mp.weixin.qq.com/s/h81ycKFhxcO17r0t1-zghQ'},
+      {label:'公众号图文（三）', href:'https://mp.weixin.qq.com/s/5180h8qkYpW0G45cXXVZag'},
+      {label:'公众号图文（四）', href:'https://mp.weixin.qq.com/s/JHFfjO07pIRdpCxG5Yc_Vg'}
+    ]
+  },
+  {
+    title:'汝福智 Vegan', tag:'小红书 · 纯素烘焙',
+    cover:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Aer6be8qBoCss6xHV9UcdO0Jnof',
+    intro:'双账号矩阵，纯素蛋糕定制与同城配送。',
+    gallery:[
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Aer6be8qBoCss6xHV9UcdO0Jnof', cap:'圣诞蛋糕合集 · 节日限定'},
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EO5HbStBuouOahx4DdRcoWEtnZb', cap:'烘焙与下午茶'},
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/R6Fdbzq2lohSixxUsKfckrRQnuf', cap:'圣诞面包合集'},
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E2ltbTypHoFqBaxOwGqcNLXFnNc', cap:'冬日草莓之约'},
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ll5fbrDlEokkinxvAFscARG7nVc', cap:'圣诞曲奇礼盒 · 三种风味'}
+    ],
+    links:[
+      {label:'小红书 · 圣诞纸杯礼盒', href:'https://xhslink.com/o/osuoT1IUq4'},
+      {label:'小红书 · 圣诞米包', href:'https://xhslink.com/o/6z6cmEqYt6R'}
+    ]
+  },
+  {
+    title:'海报设计', tag:'视觉设计',
+    cover:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NINvbobpBooVwPxo71bc48kSn3e',
+    intro:'未来设计师 NCDA 江苏省二等奖。',
+    gallery:[
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NINvbobpBooVwPxo71bc48kSn3e', cap:'作品封面'},
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KoFCb9I9zoIAGZxaKaEckf11nXe', cap:'参赛作品 · 一'},
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BwBvbSZwzoyllKx0uHPcbK8enud', cap:'参赛作品 · 二'}
+    ],
+    links:[]
+  },
+  {
+    title:'摄影作品', tag:'摄影 · 橱窗',
+    cover:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Jn42b06qroEeVHxvOjmcUEvYnkb',
+    intro:'节日橱窗的空间观察。',
+    gallery:[
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L4C8bnCOcoped4xQC3uckmEpnTe', cap:'斜向桌沿串起红绿餐具与纸树'},
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JPIhbNvY1otMtBx9IiTcTqCKnne', cap:'星灯与树冠形成对角呼应'},
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WcTlbnUkBoPJPsx9Wr4csbbenEe', cap:'折纸灯罩下的暖光与玻璃反光'},
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O89FboTeKoeb5JxXSQwcPQ7Anag', cap:'圆镜映出枝叶，延伸桌面空间'},
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IhlJbSlcqoqed8xlRz1ctuGtnOg', cap:'深绿枝叶衬托金银挂饰'},
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NHkTbUbfAodIOcxTAEPcHLEvnhf', cap:'橙墙与红色纸链呼应'},
+      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RiU3btCSIogc8qxELc5cfrqfnWe', cap:'白帘前的星灯与树影'}
+    ],
+    links:[]
+  }
+];
+
+/* ================= 粒子背景 ================= */
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COARSE = matchMedia('(pointer: coarse)').matches;
+let w = 0, h = 0, particles = [];
+let hasMouse = false;
+const mouse = { x:0, y:0, tx:0, ty:0 };
+
+function particleCount(){ return Math.max(40, Math.min(150, Math.round((w*h)/14000))); }
+function initParticles(){
+  const n = particleCount();
+  particles = Array.from({length:n}, () => {
+    const accent = Math.random() < 0.35;
+    return {
+      x: Math.random()*w, y: Math.random()*h,
+      vx: (Math.random()-0.5)*0.32, vy: (Math.random()-0.5)*0.32,
+      r: Math.random()*1.7 + 0.4, depth: 0.3 + Math.random()*0.7,
+      accent, a: (accent ? 0.5 : 0.34) + Math.random()*0.25, rx:0, ry:0
+    };
+  });
+}
+function resize(){
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  w = innerWidth; h = innerHeight;
+  canvas.width = w*dpr; canvas.height = h*dpr;
+  canvas.style.width = w+'px'; canvas.style.height = h+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  mouse.x = mouse.tx = w/2; mouse.y = mouse.ty = h/2;
+  initParticles();
+  if(REDUCED) draw(true);
+}
+function draw(once){
+  ctx.clearRect(0,0,w,h);
+  const cx = w/2, cy = h/2;
+  const px = mouse.tx - cx, py = mouse.ty - cy;
+  mouse.x += (mouse.tx - mouse.x) * 0.08;
+  mouse.y += (mouse.ty - mouse.y) * 0.08;
+  const LINK = 110, MR = 170;
+  for(let i=0;i<particles.length;i++){
+    const p = particles[i];
+    if(!once){
+      p.x += p.vx; p.y += p.vy;
+      const dx = p.x - mouse.x, dy = p.y - mouse.y;
+      const d2 = dx*dx + dy*dy;
+      if(d2 < MR*MR && d2 > 0.01){
+        const d = Math.sqrt(d2), f = (MR-d)/MR;
+        p.x += (dx/d) * f*f * 1.4; p.y += (dy/d) * f*f * 1.4;
+      }
+      if(p.x < -20) p.x = w+20; else if(p.x > w+20) p.x = -20;
+      if(p.y < -20) p.y = h+20; else if(p.y > h+20) p.y = -20;
+    }
+    p.rx = p.x + px * 0.014 * p.depth;
+    p.ry = p.y + py * 0.014 * p.depth;
+  }
+  ctx.lineWidth = 1;
+  for(let i=0;i<particles.length;i++){
+    const a = particles[i];
+    for(let j=i+1;j<particles.length;j++){
+      const b = particles[j];
+      const dx = a.rx-b.rx, dy = a.ry-b.ry, d = dx*dx+dy*dy;
+      if(d < LINK*LINK){
+        const dd = Math.sqrt(d), alpha = (1-dd/LINK)*0.15;
+        ctx.strokeStyle = 'rgba(201,227,122,'+alpha+')';
+        ctx.beginPath(); ctx.moveTo(a.rx,a.ry); ctx.lineTo(b.rx,b.ry); ctx.stroke();
+      }
+    }
+  }
+  for(const p of particles){
+    ctx.fillStyle = p.accent ? 'rgba(201,227,122,'+p.a+')' : 'rgba(240,237,228,'+(p.a*0.5)+')';
+    ctx.beginPath(); ctx.arc(p.rx, p.ry, p.r, 0, Math.PI*2); ctx.fill();
+  }
+  if(hasMouse && !once){
+    const g = ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,MR);
+    g.addColorStop(0,'rgba(201,227,122,0.10)');
+    g.addColorStop(1,'rgba(201,227,122,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(mouse.x,mouse.y,MR,0,Math.PI*2); ctx.fill();
+  }
+  if(!once && !REDUCED) requestAnimationFrame(draw);
+}
+
+/* ================= 自定义光标 ================= */
+const dot = document.querySelector('.cursor-dot');
+const ring = document.querySelector('.cursor-ring');
+if(!COARSE && !REDUCED){
+  let rx=0, ry=0, dx=0, dy=0;
+  addEventListener('mousemove', e => {
+    dx = e.clientX; dy = e.clientY;
+    dot.style.transform = 'translate('+dx+'px,'+dy+'px) translate(-50%,-50%)';
+  });
+  (function loop(){
+    rx += (dx-rx)*0.18; ry += (dy-ry)*0.18;
+    ring.style.transform = 'translate('+rx+'px,'+ry+'px) translate(-50%,-50%)';
+    requestAnimationFrame(loop);
+  })();
+  document.addEventListener('mouseover', e => {
+    const hot = e.target.closest('a,button,.work-card');
+    ring.classList.toggle('is-active', !!hot);
+  });
+}
+
+/* ================= 粒子鼠标交互 ================= */
+if(!COARSE && !REDUCED){
+  addEventListener('mousemove', e => { mouse.tx = e.clientX; mouse.ty = e.clientY; hasMouse = true; });
+  addEventListener('mouseleave', () => { hasMouse = false; mouse.tx = w/2; mouse.ty = h/2; });
+}
+
+/* ================= Hero 视差 ================= */
+function heroParallax(){
+  if(COARSE || REDUCED) return;
+  const hero = document.querySelector('.hero');
+  const floats = [...document.querySelectorAll('.float')].map(f => ({
+    el: f, d: parseFloat(f.dataset.depth) || 20, rot: f.dataset.rot || '0'
+  }));
+  const set = (mx, my) => floats.forEach(o => {
+    o.el.style.transform = 'translate(' + (mx/o.d).toFixed(1) + 'px,' + (my/o.d).toFixed(1) + 'px) rotate(' + o.rot + 'deg)';
+  });
+  hero.addEventListener('mousemove', e => {
+    const r = hero.getBoundingClientRect();
+    set(e.clientX - r.left - r.width/2, e.clientY - r.top - r.height/2);
+  });
+  hero.addEventListener('mouseleave', () => set(0, 0));
+}
+
+/* ================= 作品卡片渲染 ================= */
+const grid = document.getElementById('worksGrid');
+PROJECTS.forEach((p, i) => {
+  const card = document.createElement('div');
+  card.className = 'work-card reveal';
+  card.dataset.index = i;
+  card.setAttribute('role', 'button');
+  card.setAttribute('tabindex', '0');
+  card.setAttribute('aria-label', '查看作品：' + p.title);
+  card.innerHTML =
+    '<div class="frame">' +
+      '<img src="'+p.cover+'" alt="'+p.title+'" loading="lazy">' +
+      '<div class="shade"></div>' +
+      '<div class="meta">' +
+        '<span class="tag">'+p.tag+'</span>' +
+        '<h3>'+p.title+'</h3>' +
+        '<span class="view">查看作品 →</span>' +
+      '</div>' +
+    '</div>';
+  grid.appendChild(card);
+});
+if(!COARSE && !REDUCED){
+  grid.addEventListener('mousemove', e => {
+    const card = e.target.closest('.work-card');
+    if(!card) return;
+    const r = card.getBoundingClientRect();
+    const mx = ((e.clientX - r.left)/r.width - 0.5);
+    const my = ((e.clientY - r.top)/r.height - 0.5);
+    card.style.setProperty('--mx', (mx*-16).toFixed(1)+'px');
+    card.style.setProperty('--my', (my*-16).toFixed(1)+'px');
+  });
+}
+
+/* ================= 项目弹窗 ================= */
+const modal = document.getElementById('modal');
+const mTag = document.getElementById('mTag');
+const mTitle = document.getElementById('mTitle');
+const mIntro = document.getElementById('mIntro');
+const mGallery = document.getElementById('mGallery');
+const mLinks = document.getElementById('mLinks');
+
+function openModal(p){
+  mTag.textContent = p.tag;
+  mTitle.textContent = p.title;
+  mIntro.textContent = p.intro;
+  mGallery.innerHTML = p.gallery.map(g =>
+    '<figure><img src="'+g.src+'" alt="'+g.cap+'" loading="lazy"><figcaption>'+g.cap+'</figcaption></figure>'
+  ).join('');
+  mLinks.innerHTML = '';
+  p.links.forEach(l => {
+    const a = document.createElement('a');
+    a.href = l.href; a.textContent = l.label;
+    a.target = '_blank'; a.rel = 'noopener noreferrer';
+    mLinks.appendChild(a);
+  });
+  modal.showModal();
+  modal.querySelector('.modal-inner').scrollTop = 0;
+}
+grid.addEventListener('click', e => {
+  const card = e.target.closest('.work-card');
+  if(!card) return;
+  openModal(PROJECTS[+card.dataset.index]);
+});
+grid.addEventListener('keydown', e => {
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+  const card = e.target.closest('.work-card');
+  if(!card) return;
+  e.preventDefault();
+  openModal(PROJECTS[+card.dataset.index]);
+});
+document.getElementById('modalClose').onclick = () => modal.close();
+modal.addEventListener('click', e => { if(e.target === modal) modal.close(); });
+
+/* ================= 滚动入场 + 导航状态 ================= */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const nav = document.querySelector('.nav');
+addEventListener('scroll', () => { nav.classList.toggle('scrolled', scrollY > 40); }, { passive:true });
+
+/* ================= 启动 ================= */
+resize();
+addEventListener('resize', resize);
+if(REDUCED) draw(true);
+else requestAnimationFrame(draw);
+heroParallax();
+</script>
+</body>
+</html>
