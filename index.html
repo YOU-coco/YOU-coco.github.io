@@ -84,6 +84,13 @@
   .hero-scroll span{display:inline-block;animation:bob 2s ease-in-out infinite;color:var(--accent)}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
+  /* ---------- 成果数据 ---------- */
+  .brief{padding:20px 0 0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.4vw,30px)}
+  .stat{border-top:1px solid var(--line);padding-top:16px}
+  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em;color:var(--accent);line-height:1.15}
+  .stat span{display:block;margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.6}
+
   /* ---------- 章节标题 ---------- */
   .sec-head{padding:100px 0 42px}
   .sec-head .latin{font-size:clamp(18px,2vw,26px)}
@@ -98,12 +105,13 @@
   .work-card .frame{position:relative;overflow:hidden;border-radius:14px}
   .work-card img{width:100%;height:auto;object-fit:cover;transform:scale(1.02);transition:transform .7s cubic-bezier(.2,.7,.2,1);will-change:transform}
   .work-card:hover img{transform:translate3d(var(--mx,0),var(--my,0),0) scale(1.07)}
-  .work-card .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,9,.88) 0%,transparent 52%);opacity:.5;transition:opacity .4s}
-  .work-card:hover .shade{opacity:.9}
+  .work-card .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,9,.92) 0%,transparent 58%);opacity:.6;transition:opacity .4s}
+  .work-card:hover .shade{opacity:.95}
   .work-card .meta{position:absolute;left:0;right:0;bottom:0;padding:22px;transform:translateY(6px);transition:transform .4s}
   .work-card:hover .meta{transform:translateY(0)}
   .work-card .tag{display:inline-block;font-size:11.5px;letter-spacing:.06em;color:#14160a;background:var(--accent);padding:4px 10px;border-radius:999px;font-weight:600}
   .work-card h3{font-size:clamp(22px,2.6vw,30px);margin:10px 0 2px;letter-spacing:-.02em}
+  .work-card .sum{margin:6px 0 0;font-size:12.5px;line-height:1.55;color:#d8d5ca;opacity:.92}
   .work-card .view{margin-top:8px;font-size:13px;color:var(--accent);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
   .work-card:hover .view{opacity:1;transform:translateY(0)}
 
@@ -116,6 +124,9 @@
   .exp-item .role{color:var(--accent);font-size:13.5px;font-weight:600}
   .exp-item .date{color:var(--muted);font-size:13px;display:block;margin-top:6px}
   .exp-item p{margin:0;color:#cfcdc4;line-height:1.85;font-size:15px}
+  .exp-item ul{margin:12px 0 0;padding-left:1.05em;color:#cfcdc4;font-size:14.5px;line-height:1.85}
+  .exp-item ul li{margin:4px 0}
+  .exp-item ul li::marker{color:var(--accent-deep)}
   .edu-row{border-bottom:1px solid var(--line);padding:26px 0;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}
   .edu-row h3{font-size:19px;margin:0}
   .edu-row span{color:var(--muted);font-size:14.5px}
@@ -134,8 +145,12 @@
   .modal-close:hover{background:var(--accent);color:#14160a}
   .modal .tag{display:inline-block;font-size:12px;letter-spacing:.06em;color:#14160a;background:var(--accent);padding:4px 12px;border-radius:999px;font-weight:600}
   .modal h2{font-size:clamp(26px,4.6vw,46px);letter-spacing:-.04em;margin:12px 0 10px}
-  .modal .intro{color:var(--muted);font-size:15.5px;line-height:1.8;margin:0 0 22px}
-  .modal .gallery{display:grid;grid-template-columns:1fr;gap:14px}
+  .modal .intro{color:var(--muted);font-size:15.5px;line-height:1.8;margin:0 0 18px}
+  .modal .kpis{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+  .modal .kpi{font-size:12.5px;color:var(--accent);border:1px solid rgba(201,227,122,.35);background:rgba(201,227,122,.06);border-radius:8px;padding:6px 11px;letter-spacing:.02em}
+  .modal .body h4{font-size:11.5px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin:0 0 8px;font-weight:600}
+  .modal .body p{margin:0 0 22px;color:#cfcdc4;font-size:15px;line-height:1.9}
+  .modal .gallery{display:grid;grid-template-columns:1fr;gap:14px;margin-top:6px}
   .modal .gallery figure{margin:0}
   .modal .gallery img{width:100%;max-height:74vh;object-fit:contain;background:#0d0d10;border-radius:12px;border:1px solid #ffffff10}
   .modal .gallery figcaption{font-size:13px;color:var(--muted);padding:8px 2px 0}
@@ -162,6 +177,7 @@
     .hero-grid{grid-template-columns:1fr}
     .hero-visual{order:-1;height:260px}
     .works-masonry{columns:2}
+    .stats{grid-template-columns:repeat(2,1fr);gap:18px 16px}
     .exp-item{grid-template-columns:1fr;gap:14px}
     .foot-grid{grid-template-columns:1fr;gap:26px}
     .foot-contact{align-items:flex-start}
@@ -216,13 +232,23 @@
           </div>
         </div>
         <div class="hero-visual" data-parallax aria-hidden="true">
-          <div class="float f1" data-depth="24" data-rot="-6"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Aer6be8qBoCss6xHV9UcdO0Jnof" alt=""></div>
-          <div class="float f2" data-depth="12" data-rot="5"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JPIhbNvY1otMtBx9IiTcTqCKnne" alt=""></div>
+          <div class="float f1" data-depth="24" data-rot="-6"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CdsKbDa3Fo2ULMxQPP8cPRmEnbc" alt=""></div>
+          <div class="float f2" data-depth="12" data-rot="5"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TleibbXuBorHDVxR2nTcUYoBnCd" alt=""></div>
           <div class="float f3" data-depth="32" data-rot="3"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QPitbx8FFoaeRrxhhn5c2OKznLr" alt=""></div>
         </div>
       </div>
     </div>
     <div class="hero-scroll">向下滚动 <span aria-hidden="true">↓</span></div>
+  </section>
+
+  <!-- 成果概览 -->
+  <section class="brief">
+    <div class="wrap stats">
+      <div class="stat"><b>15.6 万</b><span>单平台内容总曝光<br>小红书 / 抖音 / 公众号</span></div>
+      <div class="stat"><b>120K+</b><span>科技号项目累计互动<br>新增关注 2400+</span></div>
+      <div class="stat"><b>32%</b><span>线索有效转化率<br>由 25% 提升，跟踪 140+ 条</span></div>
+      <div class="stat"><b>16 个</b><span>官网业务页面上线<br>月均 UV 420+，线索 15+</span></div>
+    </div>
   </section>
 
   <!-- 作品 -->
@@ -231,7 +257,7 @@
       <div class="sec-head reveal">
         <div class="latin">Selected works</div>
         <h2>精选作品</h2>
-        <p>点击任意项目查看完整图片与原文链接。</p>
+        <p>六个项目，从官网 0-1、平台矩阵到视觉与摄影。点击查看背景、做法与结果。</p>
       </div>
       <div class="works-masonry" id="worksGrid"></div>
     </div>
@@ -254,21 +280,70 @@
             <div class="role">运营专员</div>
             <span class="date">2026.04 — 2026.12</span>
           </div>
-          <p>面向制造、新能源、半导体等 ToB 客户运营新媒体矩阵，独立完成业务分站 0-1 搭建，用官网内容承接搜索流量、获取销售线索。</p>
+          <div>
+            <p>面向制造、新能源、半导体等 ToB 客户，运营新媒体矩阵，并以官网内容承接搜索流量、获取销售线索。</p>
+            <ul>
+              <li>独立搭建并运营公众号、视频号、图文与短视频矩阵，产出推文、脚本、种草文案、官网与新闻稿；矩阵累计曝光 1w+，单篇最高阅读 2k+。</li>
+              <li>独立完成业务分站 0-1：架构规划、内容铺排、关键词布局与 SEO 基建，累计上线 16 个页面，月均 UV 420+，有效咨询线索 15+ 条。</li>
+              <li>跟踪 140+ 条线索数据，推动有效转化率由 25% 提升至 32%，参与支持成交额 80w+。</li>
+              <li>将数字孪生、AI 调度方案转化为行业案例与选型材料；独立制作 30+ 套宣讲/投标 PPT，完成 18 次客户推广，覆盖 12 家目标企业。</li>
+            </ul>
+          </div>
         </article>
+
         <article class="exp-item reveal">
           <div>
             <h3>南京欧米奇西点西餐学校</h3>
             <div class="role">新媒体运营实习生</div>
             <span class="date">2025.10 — 2026.03</span>
           </div>
-          <p>运营小红书、抖音、微信公众号三个平台，通过内容种草、私信咨询和直播体验活动获取招生线索。</p>
+          <div>
+            <p>面向西点西餐培训潜在学员，运营小红书、抖音、微信公众号，通过内容种草、私信咨询与直播体验活动获取招生线索。</p>
+            <ul>
+              <li>三平台账号运营与选题策划、脚本撰写、素材拍摄；累计发布 56 篇内容，总曝光 15.6 万次，单篇最高播放 1.2 万次。</li>
+              <li>评论与私信承接：月均处理 65 条咨询，累计有效线索 13 条，个人月度获客目标完成率 93%。</li>
+              <li>参与筹划每周约 2 场主题直播与线上体验活动，累计 42 场，场均观看 150+ 人，引导咨询 60+ 条。</li>
+              <li>跟踪阅读、播放、互动与留资数据，内容平均互动率由 3.2% 提升至 4.1%。</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="exp-item reveal">
+          <div>
+            <h3>数字生命卡兹克</h3>
+            <div class="role">官号运营（项目）</div>
+            <span class="date">2025.08 — 2025.10</span>
+          </div>
+          <div>
+            <p>面向 50w+ 关注 AI 的公众号读者，参与 AI 测评、论文解读与工具教程类内容生产，并承接品牌商单。</p>
+            <ul>
+              <li>维护产品测评、论文解读、科技人物访谈、大模型解析、工具教程 5 类选题库，整理 30+ 备选题。</li>
+              <li>参与产出 60+ 篇稿件；论文与大模型稿件对照原文核查结论与适用条件，负责查证、撰稿配图与校对。</li>
+              <li>完成 14 次品牌商单对接与撰写，用一页 Brief 对齐推广目标、人群与演示场景，合作效率提升 25%。</li>
+              <li>记录 24 小时 / 7 天浏览与转发数据，完成 14 次复盘；累计互动 120K+，新增关注 2400+。</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="exp-item reveal">
+          <div>
+            <h3>汝福智 Vegan</h3>
+            <div class="role">小红书账号运营（项目）</div>
+            <span class="date">2026.11 — 至今</span>
+          </div>
+          <div>
+            <p>面向上海同城健康饮食人群，运营双小红书账号，推广无蛋奶纯素蛋糕定制与同城配送。</p>
+            <ul>
+              <li>双账号分工：内容号做纯素烘焙种草，品牌号承接产品展示与同城定制转化。</li>
+              <li>负责排期、物料制作、产品与场景拍摄、图文与视频发布、评论区维护，按周复盘曝光、封面点击率、完播与涨粉。</li>
+            </ul>
+          </div>
         </article>
 
         <div class="edu-row reveal">
           <h3>南京理工大学-紫金学院</h3>
           <span>计算机科学与技术 · 本科 · 2022.09 — 2026.06</span>
-          <span class="tag">GPA 3.5 · 优秀毕业生 · NCDA 省二等奖</span>
+          <span class="tag">GPA 3.5（前 20%）· 优秀毕业生 · NCDA 省二等奖 · 大创校级立项</span>
         </div>
       </div>
 
@@ -276,7 +351,7 @@
         <h4>内容制作</h4>
         <div><span class="pill">剪映</span><span class="pill">PS</span><span class="pill">秀米</span><span class="pill">Canva</span><span class="pill">公众号 / 视频号</span><span class="pill">小红书 / 抖音</span></div>
         <h4>数据分析</h4>
-        <div><span class="pill">Excel</span><span class="pill">Word / PPT</span><span class="pill">SQL</span><span class="pill">Similarweb</span><span class="pill">Semrush</span></div>
+        <div><span class="pill">Excel（VLOOKUP / 数据透视）</span><span class="pill">Word / PPT</span><span class="pill">SQL 基础</span><span class="pill">Similarweb</span><span class="pill">Semrush</span></div>
         <h4>AI 工具</h4>
         <div><span class="pill">即梦 AI</span><span class="pill">ChatGPT</span><span class="pill">Claude Code</span><span class="pill">WorkBuddy</span></div>
         <h4>语言证书</h4>
@@ -310,6 +385,8 @@
     <span class="tag" id="mTag"></span>
     <h2 id="mTitle"></h2>
     <p class="intro" id="mIntro"></p>
+    <div class="kpis" id="mKpis"></div>
+    <div class="body" id="mBody"></div>
     <div class="gallery" id="mGallery"></div>
     <div class="links" id="mLinks"></div>
   </div>
@@ -317,15 +394,20 @@
 
 <script>
 /* ================= 作品数据 ================= */
+const M = 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/';
 const PROJECTS = [
   {
-    title:'友仓科技官网', tag:'官网 · 公众号',
-    cover:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O4TgbL3kPoBDtLxcNz1cwkefn7c',
-    intro:'业务分站 0-1 搭建与搜索获客，官网 + 公众号内容承接线索。',
+    title:'友仓科技官网',
+    tag:'官网 0-1 · 公众号 · 视频号',
+    sum:'16 个业务页面上线，月均 UV 420+，有效线索 15+ 条',
+    cover: M+'O4TgbL3kPoBDtLxcNz1cwkefn7c',
+    kpis:['16 个页面','月均 UV 420+','有效线索 15+','转化率 25%→32%'],
+    bg:'面向制造、新能源、半导体等 ToB 客户，客户会主动搜索“仓储自动化”这类方案词，但公司只有主站，没有对应的业务页，搜索流量接不住、线索落不下来。',
+    todo:'按业务线拆解并独立搭建业务分站，统筹站点架构、内容铺排、关键词布局与 SEO 基建；把数字孪生、AI 调度方案整理成行业案例与选型材料承接搜索词；公众号、视频号与官网内容互为落地，形成“内容种草 — 阵地承接 — 留资转化”的通路。同期维护选题库、标题库、脚本模板库，支撑矩阵持续产出。',
+    result:'累计上线 16 个页面，站点月均 UV 420+，累计获取有效咨询线索 15+ 条；跟踪 140+ 条线索数据，有效转化率由 25% 提升至 32%，参与支持成交额 80w+。矩阵账号累计曝光 1w+、单篇最高阅读 2k+；期间独立制作 30+ 套宣讲/投标 PPT，完成 18 次客户推广，覆盖 12 家目标企业。',
     gallery:[
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O4TgbL3kPoBDtLxcNz1cwkefn7c', cap:'友仓科技官网首页'},
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WebKbgSfwo7Ef2xElLJcZ4wCnld', cap:'业务分站页面'},
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X5XwbPxwDoMtF9xePYJcS0tDnRg', cap:'行业案例与选型材料'}
+      {src: M+'WebKbgSfwo7Ef2xElLJcZ4wCnld', cap:'业务分站页面'},
+      {src: M+'X5XwbPxwDoMtF9xePYJcS0tDnRg', cap:'行业案例与选型材料'}
     ],
     links:[
       {label:'访问友仓科技官网', href:'http://gd.youchain56.com'},
@@ -335,12 +417,17 @@ const PROJECTS = [
     ]
   },
   {
-    title:'南京欧米奇西点西餐学校', tag:'小红书 · 公众号',
-    cover:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ONGzb881Eo2um5xSalecdNTdngd',
-    intro:'运营小红书、抖音、公众号三平台，通过内容种草与直播体验活动获取招生线索。',
+    title:'南京欧米奇西点西餐学校',
+    tag:'小红书 · 抖音 · 公众号',
+    sum:'三平台 56 篇内容，总曝光 15.6 万，直播引导咨询 60+',
+    cover: M+'ONGzb881Eo2um5xSalecdNTdngd',
+    kpis:['56 篇内容','15.6 万曝光','42 场直播','互动率 3.2%→4.1%'],
+    bg:'西点西餐培训招生长期依赖线下，三个平台几乎没有内容资产，线上咨询也缺少承接。',
+    todo:'小红书做图文种草（作品图 + 体验感），抖音做短视频引流，公众号承接活动通知与咨询；每周约 2 场主题直播与线上体验活动，负责互动、答疑与留资引导；按周跟踪阅读、播放、互动与留资数据，用表现反过来调选题和形式。',
+    result:'累计发布 56 篇内容，总曝光 15.6 万次，单篇最高播放 1.2 万次；月均处理 65 条咨询，累计有效线索 13 条，个人月度获客目标完成率 93%；累计参与 42 场直播，场均观看 150+ 人，引导咨询 60+ 条；内容平均互动率由 3.2% 提升至 4.1%。',
     gallery:[
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ONGzb881Eo2um5xSalecdNTdngd', cap:'公众号内容 · 一'},
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/En6ubR5lHoWFfPxAML2cilE5nmc', cap:'公众号内容 · 二'}
+      {src: M+'En6ubR5lHoWFfPxAML2cilE5nmc', cap:'公众号内容 · 二'},
+      {src: M+'Jeqrbp0u7oA2tzxrY2ccdhpsnAh', cap:'校园活动海报 · 女神节烘焙赛'}
     ],
     links:[
       {label:'小红书笔记', href:'https://xhslink.cn/o/4veGRyK67I9'},
@@ -350,14 +437,20 @@ const PROJECTS = [
     ]
   },
   {
-    title:'数字生命卡兹克', tag:'科技公众号',
-    cover:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NhQdb6X1yoUvqOx0Do9c5S7LnJf',
-    intro:'面向 50w+ 读者的 AI 测评、论文解读与工具教程。',
+    title:'数字生命卡兹克',
+    tag:'科技公众号 · 商单',
+    sum:'60+ 篇稿件，14 次品牌商单，累计互动 120K+',
+    cover: M+'NhQdb6X1yoUvqOx0Do9c5S7LnJf',
+    kpis:['50w+ 读者','60+ 篇稿件','14 次商单','新关注 2400+'],
+    bg:'面向 50w+ 关注 AI 的公众号读者，账号需要更深的选题、更稳的内容质量，以及可持续的商单承接。',
+    todo:'围绕产品测评、论文解读、科技人物访谈、大模型解析、工具教程 5 类方向维护选题库，结合产品发布节点与读者留言整理备选题；测评稿按具体任务组织操作步骤、效果对比与使用局限，论文与模型稿对照原文核查结论；商单先把推广目标、人群、卖点与上线时间整理成一页 Brief，再确认选题与演示场景。',
+    result:'参与产出 60+ 篇稿件，整理 30+ 备选题；完成 14 次品牌商单对接与撰写，合作效率提升 25%；记录 24 小时与 7 天浏览、转发数据完成 14 次复盘，累计互动 120K+，新增关注 2400+。',
     gallery:[
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NhQdb6X1yoUvqOx0Do9c5S7LnJf', cap:'公众号内容'},
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JKrUbBzypoYxzdxxNVAcmiuwnQQ', cap:'内容配图'},
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AI5db0bWEoUmgNxlllIcn00en7f', cap:'选题线索 · NotebookLM'},
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Nli6b2SNWoFGiJxuDAVcq7KCneG', cap:'使用场景 · 幻灯片'}
+      {src: M+'JKrUbBzypoYxzdxxNVAcmiuwnQQ', cap:'内容配图'},
+      {src: M+'BQJqbzkgIoqgCZxHUIlcZdQPnsc', cap:'论文原文：Nested Learning'},
+      {src: M+'IpHCb5gVxozlhdx0uyzcYByhnCb', cap:'中英双语长图排版'},
+      {src: M+'AI5db0bWEoUmgNxlllIcn00en7f', cap:'选题线索 · NotebookLM'},
+      {src: M+'Nli6b2SNWoFGiJxuDAVcq7KCneG', cap:'使用场景 · 幻灯片'}
     ],
     links:[
       {label:'公众号图文（一）', href:'https://mp.weixin.qq.com/s/pJY3-XOk7SFQJoe9aApUJQ'},
@@ -367,15 +460,19 @@ const PROJECTS = [
     ]
   },
   {
-    title:'汝福智 Vegan', tag:'小红书 · 纯素烘焙',
-    cover:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Aer6be8qBoCss6xHV9UcdO0Jnof',
-    intro:'双账号矩阵，纯素蛋糕定制与同城配送。',
+    title:'汝福智 Vegan',
+    tag:'小红书 · 双账号矩阵',
+    sum:'内容号种草、品牌号承接定制，纯素蛋糕 + 同城配送',
+    cover: M+'Aer6be8qBoCss6xHV9UcdO0Jnof',
+    kpis:['2 个账号','纯素蛋糕定制','同城配送','按周复盘'],
+    bg:'面向上海同城健康饮食人群，纯素蛋糕是小众品类，既要讲清“无蛋奶”的差异，也要让人敢下单。',
+    todo:'双账号分开跑：内容号做纯素烘焙种草与节日场景内容，品牌号承接产品展示与同城定制；负责排期、线上物料、产品与场景拍摄、图文与视频发布、评论区维护，并按周复盘曝光、封面点击率、完播与涨粉。',
+    result:'两个账号形成“内容号被看到 — 品牌号问细节 — 同城下单”的分工，节令款（圣诞、节日礼盒）按节点提前铺内容，评论区与私信咨询集中导入品牌号跟进。',
     gallery:[
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Aer6be8qBoCss6xHV9UcdO0Jnof', cap:'圣诞蛋糕合集 · 节日限定'},
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EO5HbStBuouOahx4DdRcoWEtnZb', cap:'烘焙与下午茶'},
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/R6Fdbzq2lohSixxUsKfckrRQnuf', cap:'圣诞面包合集'},
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E2ltbTypHoFqBaxOwGqcNLXFnNc', cap:'冬日草莓之约'},
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ll5fbrDlEokkinxvAFscARG7nVc', cap:'圣诞曲奇礼盒 · 三种风味'}
+      {src: M+'EO5HbStBuouOahx4DdRcoWEtnZb', cap:'烘焙与下午茶'},
+      {src: M+'R6Fdbzq2lohSixxUsKfckrRQnuf', cap:'圣诞面包合集'},
+      {src: M+'E2ltbTypHoFqBaxOwGqcNLXFnNc', cap:'冬日草莓之约'},
+      {src: M+'Ll5fbrDlEokkinxvAFscARG7nVc', cap:'圣诞曲奇礼盒 · 三种风味'}
     ],
     links:[
       {label:'小红书 · 圣诞纸杯礼盒', href:'https://xhslink.com/o/osuoT1IUq4'},
@@ -383,28 +480,37 @@ const PROJECTS = [
     ]
   },
   {
-    title:'海报设计', tag:'视觉设计',
-    cover:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NINvbobpBooVwPxo71bc48kSn3e',
-    intro:'未来设计师 NCDA 江苏省二等奖。',
+    title:'海报设计',
+    tag:'视觉设计 · 竞赛',
+    sum:'第 13 届未来设计师（NCDA）江苏省二等奖',
+    cover: M+'NINvbobpBooVwPxo71bc48kSn3e',
+    kpis:['NCDA 江苏省二等奖','版式与配色','成组输出'],
+    bg:'未来设计师·全国高校数字艺术设计大赛（NCDA）第 13 届参赛作品，需要在既定命题下把信息层级和视觉节奏做清楚。',
+    todo:'从命题出发确定主视觉与信息层级，梳理版式节奏与配色关系，保证远看有冲击、近看读得清，最终成组输出。',
+    result:'获第 13 届未来设计师（NCDA）江苏省二等奖。',
     gallery:[
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NINvbobpBooVwPxo71bc48kSn3e', cap:'作品封面'},
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KoFCb9I9zoIAGZxaKaEckf11nXe', cap:'参赛作品 · 一'},
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BwBvbSZwzoyllKx0uHPcbK8enud', cap:'参赛作品 · 二'}
+      {src: M+'KoFCb9I9zoIAGZxaKaEckf11nXe', cap:'参赛作品 · 一'},
+      {src: M+'BwBvbSZwzoyllKx0uHPcbK8enud', cap:'参赛作品 · 二'}
     ],
     links:[]
   },
   {
-    title:'摄影作品', tag:'摄影 · 橱窗',
-    cover:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Jn42b06qroEeVHxvOjmcUEvYnkb',
-    intro:'节日橱窗的空间观察。',
+    title:'摄影作品',
+    tag:'摄影 · 节日橱窗',
+    sum:'一组节日橱窗的空间观察，用光与对角线组织画面',
+    cover: M+'Jn42b06qroEeVHxvOjmcUEvYnkb',
+    kpis:['一组 8 张','节日陈列','空间观察'],
+    bg:'拍摄于家居卖场的圣诞陈列区：红绿撞色、灯串与树冠堆在同一空间里，容易拍成一团热闹。',
+    todo:'用斜向桌沿、星灯与树冠的对角关系组织画面，让视线有落点；借圆镜、玻璃反光与折纸灯罩把空间往外延伸一格，控制暖光与阴影的层次。',
+    result:'',
     gallery:[
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L4C8bnCOcoped4xQC3uckmEpnTe', cap:'斜向桌沿串起红绿餐具与纸树'},
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JPIhbNvY1otMtBx9IiTcTqCKnne', cap:'星灯与树冠形成对角呼应'},
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WcTlbnUkBoPJPsx9Wr4csbbenEe', cap:'折纸灯罩下的暖光与玻璃反光'},
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O89FboTeKoeb5JxXSQwcPQ7Anag', cap:'圆镜映出枝叶，延伸桌面空间'},
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IhlJbSlcqoqed8xlRz1ctuGtnOg', cap:'深绿枝叶衬托金银挂饰'},
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NHkTbUbfAodIOcxTAEPcHLEvnhf', cap:'橙墙与红色纸链呼应'},
-      {src:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RiU3btCSIogc8qxELc5cfrqfnWe', cap:'白帘前的星灯与树影'}
+      {src: M+'OQGibnDRYo85Xqxtt2Tce6J1nrb', cap:'红色桌台上的圣诞树与礼盒'},
+      {src: M+'L4C8bnCOcoped4xQC3uckmEpnTe', cap:'斜向桌沿串起红绿餐具与纸树'},
+      {src: M+'WcTlbnUkBoPJPsx9Wr4csbbenEe', cap:'折纸灯罩下的暖光与玻璃反光'},
+      {src: M+'O89FboTeKoeb5JxXSQwcPQ7Anag', cap:'圆镜映出枝叶，延伸桌面空间'},
+      {src: M+'IhlJbSlcqoqed8xlRz1ctuGtnOg', cap:'深绿枝叶衬托金银挂饰'},
+      {src: M+'NHkTbUbfAodIOcxTAEPcHLEvnhf', cap:'橙墙与红色纸链呼应'},
+      {src: M+'RiU3btCSIogc8qxELc5cfrqfnWe', cap:'白帘前的星灯与树影'}
     ],
     links:[]
   }
@@ -550,7 +656,8 @@ PROJECTS.forEach((p, i) => {
       '<div class="meta">' +
         '<span class="tag">'+p.tag+'</span>' +
         '<h3>'+p.title+'</h3>' +
-        '<span class="view">查看作品 →</span>' +
+        '<p class="sum">'+p.sum+'</p>' +
+        '<span class="view">查看完整案例 →</span>' +
       '</div>' +
     '</div>';
   grid.appendChild(card);
@@ -572,13 +679,21 @@ const modal = document.getElementById('modal');
 const mTag = document.getElementById('mTag');
 const mTitle = document.getElementById('mTitle');
 const mIntro = document.getElementById('mIntro');
+const mKpis = document.getElementById('mKpis');
+const mBody = document.getElementById('mBody');
 const mGallery = document.getElementById('mGallery');
 const mLinks = document.getElementById('mLinks');
 
 function openModal(p){
   mTag.textContent = p.tag;
   mTitle.textContent = p.title;
-  mIntro.textContent = p.intro;
+  mIntro.textContent = p.sum;
+  mKpis.innerHTML = (p.kpis || []).map(k => '<span class="kpi">'+k+'</span>').join('');
+  let body = '';
+  if(p.bg) body += '<h4>背景</h4><p>'+p.bg+'</p>';
+  if(p.todo) body += '<h4>我做了什么</h4><p>'+p.todo+'</p>';
+  if(p.result) body += '<h4>结果</h4><p>'+p.result+'</p>';
+  mBody.innerHTML = body;
   mGallery.innerHTML = p.gallery.map(g =>
     '<figure><img src="'+g.src+'" alt="'+g.cap+'" loading="lazy"><figcaption>'+g.cap+'</figcaption></figure>'
   ).join('');
