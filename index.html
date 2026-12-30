@@ -85,15 +85,8 @@
   .hero-scroll span{display:inline-block;animation:bob 2s ease-in-out infinite;color:var(--accent)}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
-  /* ---------- 成果数据 ---------- */
-  .brief{padding:20px 0 0}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.4vw,30px)}
-  .stat{border-top:1px solid var(--line);padding-top:16px}
-  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em;color:var(--accent);line-height:1.15}
-  .stat span{display:block;margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.6}
-
   /* ---------- 章节标题 ---------- */
-  .sec-head{padding:100px 0 42px}
+  .sec-head{padding:clamp(72px,9vw,120px) 0 42px}
   .sec-head .latin{font-size:clamp(18px,2vw,26px)}
   .sec-head h2{font-size:clamp(36px,6vw,78px);letter-spacing:-.05em;margin:8px 0 0;font-weight:800}
   .sec-head p{color:var(--muted);max-width:600px;margin:14px 0 0;font-size:15px}
@@ -190,7 +183,6 @@
     .hero-grid{grid-template-columns:1fr}
     .hero-visual{order:-1;height:260px}
     .works-masonry{columns:2}
-    .stats{grid-template-columns:repeat(2,1fr);gap:18px 16px}
     .exp-item{grid-template-columns:1fr;gap:8px}
     .foot-grid{grid-template-columns:1fr;gap:26px}
     .foot-contact{align-items:flex-start}
@@ -255,16 +247,6 @@
       </div>
     </div>
     <div class="hero-scroll">向下滚动 <span aria-hidden="true">↓</span></div>
-  </section>
-
-  <!-- 成果概览 -->
-  <section class="brief">
-    <div class="wrap stats">
-      <div class="stat"><b>15.6 万</b><span>单平台内容总曝光<br>小红书 / 抖音 / 公众号</span></div>
-      <div class="stat"><b>120K+</b><span>科技号项目累计互动<br>新增关注 2400+</span></div>
-      <div class="stat"><b>32%</b><span>线索有效转化率<br>由 25% 提升，跟踪 140+ 条</span></div>
-      <div class="stat"><b>16 个</b><span>官网业务页面上线<br>月均 UV 420+，线索 15+</span></div>
-    </div>
   </section>
 
   <!-- 作品 -->
