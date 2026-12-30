@@ -398,7 +398,7 @@
       <a class="btn" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XmiCbxwZVoZ8pSx0E86cofWRnQL" download="游棹堤-简历.pdf" target="_blank" rel="noopener">下载 PDF <span aria-hidden="true">↓</span></a>
       <span class="hint">手机端可双指放大查看</span>
     </div>
-    <div class="resume-shot"><img id="resumeImg" data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GOWIbqWu2ov7cPxEcA1cG51Dn4e" alt="游棹堤简历预览"></div>
+    <div class="resume-shot"><img id="resumeImg" src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='11'%3E%3C/svg%3E" data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GOWIbqWu2ov7cPxEcA1cG51Dn4e" alt="游棹堤简历预览"></div>
   </div>
 </dialog>
 
@@ -736,7 +736,7 @@ modal.addEventListener('click', e => { if(e.target === modal) modal.close(); });
 const resumeModal = document.getElementById('resumeModal');
 const resumeImg = document.getElementById('resumeImg');
 function openResume(){
-  if(!resumeImg.getAttribute('src')) resumeImg.src = resumeImg.dataset.src;
+  if(resumeImg.getAttribute('src').indexOf('data:image/svg') === 0) resumeImg.src = resumeImg.dataset.src;
   resumeModal.showModal();
   resumeModal.querySelector('.modal-inner').scrollTop = 0;
 }
