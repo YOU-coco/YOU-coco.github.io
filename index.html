@@ -46,7 +46,7 @@
   .brand{font-family:var(--serif);font-style:italic;font-size:22px;letter-spacing:-.02em}
   .brand b{color:var(--accent);font-weight:400}
   .nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
-  .nav-links a{position:relative;padding:2px 0}
+  .nav-links a{position:relative;padding:2px 0;cursor:pointer}
   .nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--accent);transition:width .3s}
   .nav-links a:hover{color:var(--ink)}
   .nav-links a:hover::after{width:100%}
@@ -68,12 +68,13 @@
   .contact-line a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .25s,border-color .25s}
   .contact-line a:hover{color:var(--accent);border-color:var(--accent)}
   .contact-line .k{color:var(--muted);font-size:13px}
-  .hero-cta{display:flex;gap:16px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:999px;font-size:15px;
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:999px;font-size:15px;cursor:pointer;
+    font-family:inherit;border:0;line-height:1.2;
     background:var(--accent);color:#14160a;font-weight:600;transition:transform .25s,background .25s,box-shadow .25s}
   .btn:hover{background:#d9f092;box-shadow:0 8px 30px rgba(201,227,122,.25)}
   .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-  .btn.ghost:hover{background:rgba(255,255,255,.04);box-shadow:none}
+  .btn.ghost:hover{background:rgba(255,255,255,.04);box-shadow:none;border-color:var(--accent)}
   .hero-visual{position:relative;height:clamp(320px,44vh,500px)}
   .float{position:absolute;will-change:transform;box-shadow:0 30px 60px rgba(0,0,0,.5)}
   .float img{width:100%;height:100%;object-fit:cover;border-radius:14px;border:1px solid #ffffff14}
@@ -120,19 +121,23 @@
   .about-intro{font-size:clamp(20px,2.6vw,34px);line-height:1.5;letter-spacing:-.02em;max-width:780px;margin:0 0 60px}
   .about-intro em{color:var(--accent);font-style:normal}
   .exp{border-top:1px solid var(--line)}
-  .exp-item{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:clamp(16px,4vw,50px);padding:30px 0;border-bottom:1px solid var(--line)}
-  .exp-item h3{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
+  .exp-item{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:clamp(16px,4vw,50px);padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+  .exp-item h3{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
   .exp-item .role{color:var(--accent);font-size:13.5px;font-weight:600}
   .exp-item .date{color:var(--muted);font-size:13px;display:block;margin-top:6px}
   .exp-item p{margin:0;color:#cfcdc4;line-height:1.85;font-size:15px}
-  .exp-item ul{margin:12px 0 0;padding-left:1.05em;color:#cfcdc4;font-size:14.5px;line-height:1.85}
-  .exp-item ul li{margin:4px 0}
-  .exp-item ul li::marker{color:var(--accent-deep)}
   .edu-row{border-bottom:1px solid var(--line);padding:26px 0;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}
   .edu-row h3{font-size:19px;margin:0}
   .edu-row span{color:var(--muted);font-size:14.5px}
   .edu-row .tag{color:var(--accent);font-size:13.5px}
-  .skills{margin-top:40px}
+
+  /* ---------- 简历入口 ---------- */
+  .resume-cta{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;
+    margin:40px 0 0;padding:clamp(20px,3vw,30px);border:1px solid var(--line);border-radius:16px;background:var(--bg-soft)}
+  .resume-cta .k{font-size:11.5px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin:0 0 8px}
+  .resume-cta p{margin:0;font-size:clamp(15px,1.5vw,17px);color:#cfcdc4;line-height:1.7;max-width:520px}
+
+  .skills{margin-top:44px}
   .skills h4{font-size:15px;color:var(--accent);margin:0 0 14px;font-weight:600}
   .pill{display:inline-block;padding:8px 16px;margin:0 8px 10px 0;border:1px solid var(--line);border-radius:999px;
     font-size:13.5px;color:#cfcdc4;background:var(--bg-soft);transition:border-color .25s,color .25s}
@@ -146,7 +151,7 @@
   .modal-close:hover{background:var(--accent);color:#14160a}
   .modal .tag{display:inline-block;font-size:12px;letter-spacing:.06em;color:#14160a;background:var(--accent);padding:4px 12px;border-radius:999px;font-weight:600}
   .modal h2{font-size:clamp(26px,4.6vw,46px);letter-spacing:-.04em;margin:12px 0 10px}
-  .modal .intro{color:var(--muted);font-size:15.5px;line-height:1.8;margin:0 0 18px}
+  .modal .intro{color:var(--muted);font-size:15.5px;line-height:1.8;margin:0 0 22px}
   .modal .kpis{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
   .modal .kpi{font-size:12.5px;color:var(--accent);border:1px solid rgba(201,227,122,.35);background:rgba(201,227,122,.06);border-radius:8px;padding:6px 11px;letter-spacing:.02em}
   .modal .body h4{font-size:11.5px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin:0 0 8px;font-weight:600}
@@ -159,13 +164,20 @@
   .modal .links a{font-size:14px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);transition:all .25s}
   .modal .links a:hover{border-color:var(--accent);color:var(--accent)}
 
+  /* ---------- 简历弹窗 ---------- */
+  dialog.modal.resume-modal{width:min(820px,94vw)}
+  .resume-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+  .resume-bar .hint{font-size:12.5px;color:var(--muted)}
+  .resume-shot{border:1px solid #ffffff10;border-radius:12px;overflow:hidden;background:#0d0d10}
+  .resume-shot img{width:100%;height:auto}
+
   /* ---------- 页脚 ---------- */
   footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:100px;padding:60px 0 44px}
   .foot-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
   footer .big{font-family:var(--serif);font-style:italic;font-size:clamp(26px,4.6vw,50px);letter-spacing:-.03em;margin:0}
   footer .big em{color:var(--accent);font-style:normal}
   .foot-contact{display:flex;flex-direction:column;gap:10px;align-items:flex-end;font-size:15px}
-  .foot-contact a{color:#cfcdc4;transition:color .25s}
+  .foot-contact a{color:#cfcdc4;transition:color .25s;cursor:pointer}
   .foot-contact a:hover{color:var(--accent)}
   .copyright{color:#5b5a55;font-size:13px;margin-top:50px}
 
@@ -179,14 +191,16 @@
     .hero-visual{order:-1;height:260px}
     .works-masonry{columns:2}
     .stats{grid-template-columns:repeat(2,1fr);gap:18px 16px}
-    .exp-item{grid-template-columns:1fr;gap:14px}
+    .exp-item{grid-template-columns:1fr;gap:8px}
     .foot-grid{grid-template-columns:1fr;gap:26px}
     .foot-contact{align-items:flex-start}
+    .resume-cta{gap:14px}
   }
   @media(max-width:560px){
     .works-masonry{columns:1}
     h1.name{font-size:17vw}
-    .nav-links{gap:18px}
+    .nav-links{gap:16px;font-size:13px}
+    .hero-cta .btn{padding:12px 20px;font-size:14px}
   }
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -208,6 +222,7 @@
   <nav class="nav-links" aria-label="主导航">
     <a href="#works">项目</a>
     <a href="#about">关于</a>
+    <a href="#" data-resume>简历</a>
     <a href="#contact">联系</a>
   </nav>
 </header>
@@ -229,7 +244,7 @@
           </p>
           <div class="hero-cta">
             <a class="btn" href="#works">浏览作品 <span aria-hidden="true">→</span></a>
-            <a class="btn ghost" href="#about">关于我</a>
+            <button class="btn ghost" type="button" data-resume>查看简历 <span aria-hidden="true">↗</span></button>
           </div>
         </div>
         <div class="hero-visual" data-parallax aria-hidden="true">
@@ -281,15 +296,7 @@
             <div class="role">运营专员</div>
             <span class="date">2026.04 — 2026.12</span>
           </div>
-          <div>
-            <p>面向制造、新能源、半导体等 ToB 客户，运营新媒体矩阵，并以官网内容承接搜索流量、获取销售线索。</p>
-            <ul>
-              <li>独立搭建并运营公众号、视频号、图文与短视频矩阵，产出推文、脚本、种草文案、官网与新闻稿；矩阵累计曝光 1w+，单篇最高阅读 2k+。</li>
-              <li>独立完成业务分站 0-1：架构规划、内容铺排、关键词布局与 SEO 基建，累计上线 16 个页面，月均 UV 420+，有效咨询线索 15+ 条。</li>
-              <li>跟踪 140+ 条线索数据，推动有效转化率由 25% 提升至 32%，参与支持成交额 80w+。</li>
-              <li>将数字孪生、AI 调度方案转化为行业案例与选型材料；独立制作 30+ 套宣讲/投标 PPT，完成 18 次客户推广，覆盖 12 家目标企业。</li>
-            </ul>
-          </div>
+          <p>运营 ToB 新媒体矩阵，并独立搭完业务分站 0-1：16 个页面上线，月均 UV 420+，线索转化率由 25% 提升至 32%。</p>
         </article>
 
         <article class="exp-item reveal">
@@ -298,15 +305,7 @@
             <div class="role">新媒体运营实习生</div>
             <span class="date">2025.10 — 2026.03</span>
           </div>
-          <div>
-            <p>面向西点西餐培训潜在学员，运营小红书、抖音、微信公众号，通过内容种草、私信咨询与直播体验活动获取招生线索。</p>
-            <ul>
-              <li>三平台账号运营与选题策划、脚本撰写、素材拍摄；累计发布 56 篇内容，总曝光 15.6 万次，单篇最高播放 1.2 万次。</li>
-              <li>评论与私信承接：月均处理 65 条咨询，累计有效线索 13 条，个人月度获客目标完成率 93%。</li>
-              <li>参与筹划每周约 2 场主题直播与线上体验活动，累计 42 场，场均观看 150+ 人，引导咨询 60+ 条。</li>
-              <li>跟踪阅读、播放、互动与留资数据，内容平均互动率由 3.2% 提升至 4.1%。</li>
-            </ul>
-          </div>
+          <p>三平台内容与直播获客：56 篇内容、总曝光 15.6 万，月均处理 65 条咨询，获客目标完成率 93%。</p>
         </article>
 
         <article class="exp-item reveal">
@@ -315,15 +314,7 @@
             <div class="role">官号运营（项目）</div>
             <span class="date">2025.08 — 2025.10</span>
           </div>
-          <div>
-            <p>面向 50w+ 关注 AI 的公众号读者，参与 AI 测评、论文解读与工具教程类内容生产，并承接品牌商单。</p>
-            <ul>
-              <li>维护产品测评、论文解读、科技人物访谈、大模型解析、工具教程 5 类选题库，整理 30+ 备选题。</li>
-              <li>参与产出 60+ 篇稿件；论文与大模型稿件对照原文核查结论与适用条件，负责查证、撰稿配图与校对。</li>
-              <li>完成 14 次品牌商单对接与撰写，用一页 Brief 对齐推广目标、人群与演示场景，合作效率提升 25%。</li>
-              <li>记录 24 小时 / 7 天浏览与转发数据，完成 14 次复盘；累计互动 120K+，新增关注 2400+。</li>
-            </ul>
-          </div>
+          <p>50w+ 读者科技号的内容与商单：参与 60+ 篇稿件，14 次品牌商单复盘，累计互动 120K+。</p>
         </article>
 
         <article class="exp-item reveal">
@@ -332,20 +323,22 @@
             <div class="role">小红书账号运营（项目）</div>
             <span class="date">2026.11 — 至今</span>
           </div>
-          <div>
-            <p>面向上海同城健康饮食人群，运营双小红书账号，推广无蛋奶纯素蛋糕定制与同城配送。</p>
-            <ul>
-              <li>双账号分工：内容号做纯素烘焙种草，品牌号承接产品展示与同城定制转化。</li>
-              <li>负责排期、物料制作、产品与场景拍摄、图文与视频发布、评论区维护，按周复盘曝光、封面点击率、完播与涨粉。</li>
-            </ul>
-          </div>
+          <p>双账号分工：内容号做纯素烘焙种草，品牌号承接产品展示、同城定制与咨询。</p>
         </article>
 
         <div class="edu-row reveal">
           <h3>南京理工大学-紫金学院</h3>
           <span>计算机科学与技术 · 本科 · 2022.09 — 2026.06</span>
-          <span class="tag">GPA 3.5（前 20%）· 优秀毕业生 · NCDA 省二等奖 · 大创校级立项</span>
+          <span class="tag">GPA 3.5（前 20%）· 优秀毕业生 · NCDA 省二等奖</span>
         </div>
+      </div>
+
+      <div class="resume-cta reveal">
+        <div>
+          <p class="k">Resume</p>
+          <p>这里只放一句话的结果，完整的职责拆解、渠道数据与工具清单，都收在一页 PDF 里。</p>
+        </div>
+        <button class="btn" type="button" data-resume>查看完整简历 <span aria-hidden="true">↗</span></button>
       </div>
 
       <div class="skills reveal">
@@ -372,6 +365,7 @@
       <div class="foot-contact">
         <a href="tel:19229858759">19229858759</a>
         <a href="mailto:3021025504@qq.com">3021025504@qq.com</a>
+        <a href="#" data-resume>查看简历 ↑</a>
         <a href="#top">回到顶部 ↑</a>
       </div>
     </div>
@@ -390,6 +384,21 @@
     <div class="body" id="mBody"></div>
     <div class="gallery" id="mGallery"></div>
     <div class="links" id="mLinks"></div>
+  </div>
+</dialog>
+
+<!-- 简历弹窗 -->
+<dialog class="modal resume-modal" id="resumeModal">
+  <div class="modal-inner">
+    <button class="modal-close" aria-label="关闭" id="resumeClose">✕</button>
+    <span class="tag">简历 · Resume</span>
+    <h2>游棹堤 · 简历</h2>
+    <p class="intro">一页版，可以直接在这里看完；需要留存或转发，就下载 PDF。</p>
+    <div class="resume-bar">
+      <a class="btn" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XmiCbxwZVoZ8pSx0E86cofWRnQL" download="游棹堤-简历.pdf" target="_blank" rel="noopener">下载 PDF <span aria-hidden="true">↓</span></a>
+      <span class="hint">手机端可双指放大查看</span>
+    </div>
+    <div class="resume-shot"><img id="resumeImg" data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GOWIbqWu2ov7cPxEcA1cG51Dn4e" alt="游棹堤简历预览"></div>
   </div>
 </dialog>
 
@@ -722,6 +731,20 @@ grid.addEventListener('keydown', e => {
 });
 document.getElementById('modalClose').onclick = () => modal.close();
 modal.addEventListener('click', e => { if(e.target === modal) modal.close(); });
+
+/* ================= 简历弹窗 ================= */
+const resumeModal = document.getElementById('resumeModal');
+const resumeImg = document.getElementById('resumeImg');
+function openResume(){
+  if(!resumeImg.getAttribute('src')) resumeImg.src = resumeImg.dataset.src;
+  resumeModal.showModal();
+  resumeModal.querySelector('.modal-inner').scrollTop = 0;
+}
+document.querySelectorAll('[data-resume]').forEach(el => {
+  el.addEventListener('click', e => { e.preventDefault(); openResume(); });
+});
+document.getElementById('resumeClose').onclick = () => resumeModal.close();
+resumeModal.addEventListener('click', e => { if(e.target === resumeModal) resumeModal.close(); });
 
 /* ================= 滚动入场 + 导航状态 ================= */
 const io = new IntersectionObserver(entries => {
